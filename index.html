@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Us 💚</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --green:#0f3d2e;
+  --gold:#d4af37;
+  --cream:#f5f5f0;
+}
+
+body{
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#0f3d2e,#1f5c46);
+  color:var(--cream);
+  text-align:center;
+}
+
+/* PASSWORD SCREEN */
+.lock{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.lock input{
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+  font-size:1rem;
+  width:220px;
+  text-align:center;
+}
+.lock button{
+  margin-top:15px;
+  padding:12px 28px;
+  background:var(--gold);
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+.error{
+  margin-top:10px;
+  color:#ffcccc;
+  display:none;
+}
+
+/* Landing */
+.hero{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.hero h1{
+  font-size:3rem;
+  color:var(--gold);
+}
+.hero button{
+  padding:14px 28px;
+  background:var(--gold);
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* Music */
+.music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+}
+.music button{
+  background:var(--gold);
+  border:none;
+  padding:10px 14px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+/* Slider */
+.slider{
+  max-width:90%;
+  margin:60px auto;
+}
+.slide{display:none;}
+.slide img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+.slide.active{
+  display:block;
+  animation:fade 1.5s;
+}
+@keyframes fade{
+  from{opacity:0; transform:scale(.95)}
+  to{opacity:1; transform:scale(1)}
+}
+
+/* Questions */
+.questions{
+  max-width:900px;
+  margin:60px auto;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card{
+  background:rgba(255,255,255,0.08);
+  border:1px solid var(--gold);
+  border-radius:18px;
+  padding:20px;
+  cursor:pointer;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  background:rgba(255,255,255,0.15);
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.popup-content{
+  background:#113f30;
+  padding:30px;
+  border-radius:20px;
+  max-width:400px;
+}
+.popup button{
+  margin-top:15px;
+  padding:10px 20px;
+  background:var(--gold);
+  border:none;
+  border-radius:20px;
+}
+
+/* Footer */
+.footer{
+  padding:60px 20px;
+  color:var(--gold);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="lock" id="lock">
+  <h2>Private 💚</h2>
+  <input type="password" id="pass" placeholder="Enter password">
+  <button onclick="checkPass()">Unlock →</button>
+  <div class="error" id="error">Wrong password</div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <h1>For Us 💚</h1>
+  <p>Still choosing each other.</p>
+  <button onclick="enterSite()">Enter →</button>
+</div>
+
+<!-- Music -->
+<div class="music">
+  <button onclick="playSong()">🎶</button>
+</div>
+
+<iframe id="song" width="0" height="0"
+src="https://www.youtube.com/embed/8A3rKk1G3xg?enablejsapi=1"
+allow="autoplay"></iframe>
+
+<!-- Slider -->
+<div class="slider">
+  <div class="slide active"><img src="https://i.ibb.co/8nwKnFdv/IMG-8598.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/5XZTyn0b/IMG-8600.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/xksq2vL/IMG-8601.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/zhq8jqsx/IMG-8602.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/Q7GNWSrP/3-A7-C2109-ECBE-4916-B7-A0-6047-AED8-DA6-C.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/pBrK1Tb0/2-B2-E8-F1-D-69-CE-4-EFA-A2-BD-79-C85-CD37-DD4.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/fd61CkxD/CC5735-D9-6-BA9-4653-A847-9264-AFEA7370.jpg"></div>
+  <div class="slide"><img src="https://i.ibb.co/LDgJX80H/672273-DE-48-FC-4441-BDF9-393-DC9-C0-BA58.jpg"></div>
+</div>
+
+<!-- Questions -->
+<div class="questions">
+  <h2>Who is more likely? 💚</h2>
+  <div class="cards" id="cards"></div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3 id="qText"></h3>
+    <button onclick="nextQ()">Next 💚</button>
+  </div>
+</div>
+
+<div class="footer">
+  Still choosing each other, always 🌲
+</div>
+
+<script>
+/* CHANGE PASSWORD HERE */
+const PASSWORD = "usforever";
+
+/* Password check */
+function checkPass(){
+  const input=document.getElementById("pass").value;
+  if(input===PASSWORD){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("hero").style.display="flex";
+  }else{
+    document.getElementById("error").style.display="block";
+  }
+}
+
+function enterSite(){
+  document.getElementById("hero").style.display="none";
+}
+
+/* Questions */
+const questions=[
+"Who is the most naughty?",
+"Who is short tempered but cools fast?",
+"Who says sorry first?",
+"Who is more dramatic?",
+"Who gets jealous faster?",
+"Who is more emotional?",
+"Who is the bigger foodie?",
+"Who is more stubborn?",
+"Who overthinks the most?",
+"Who gets angry but still cares deeply?",
+"Who is more possessive?",
+"Who hides feelings badly?",
+"Who pampers more?",
+"Who misses first?",
+"Who acts tough but is soft inside?"
+];
+
+let index=0;
+const cards=document.getElementById("cards");
+questions.forEach
